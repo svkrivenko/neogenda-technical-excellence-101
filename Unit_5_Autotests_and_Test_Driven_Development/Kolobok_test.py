@@ -23,3 +23,12 @@ def test_has_header(text):
 
 def test_has_subheader_3_4(text):
     assert '### 3.4 Медведь' in text
+
+
+def test_no_gray_dog(text):
+    lowered = text.lower()
+    assert 'серая собака' not in lowered and 'собака серая' not in lowered
+
+
+def test_meets_gray_wolf(text):
+    assert 'серый волк' in text.lower()
