@@ -23,3 +23,23 @@ def test_has_header(text):
 
 def test_has_subheader_3_4(text):
     assert '### 3.4 Медведь' in text
+
+
+def test_has_section_1(text):
+    assert '## 1. Как колобок появился' in text
+
+
+def test_has_subheader_3_1(text):
+    assert '### 3.1 Заяц' in text
+
+
+def test_has_gray_wolf(text):
+    lowered = text.lower()
+    forms = (
+        'серый волк',    # именительный
+        'серого волка',  # родительный и винительный
+        'серому волку',  # дательный
+        'серым волком',  # творительный
+        'сером волке',   # предложный
+    )
+    assert any(form in lowered for form in forms)
